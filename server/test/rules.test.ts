@@ -465,3 +465,32 @@ test('Rời ván: bot chơi thay và không được tính thắng', () => {
 	t.hang('a');
 	assert.equal(t.winnerIds, 'cd');
 });
+test('Giấu bài: thông báo chung không nêu vai của Thợ Săn và Già Làng', () => {
+	const logOf = (t: Table) => t.game.viewFor('d').log.map((l) => l.text).join('\n');
+	const h = new Table(['HUNTER', W, V, V, V, V], { showRole: false });
+	h.night({ b: bite('a') });
+	h.morning({ a: ['hunter:shoot', 'c'] });
+	assert.match(logOf(h), /A kéo C chết cùng\./);
+	assert.doesNotMatch(logOf(h), /Thợ Săn/);
+	assert.equal(h.game.viewFor('d').players[0].role, undefined);
+
+	const e = new Table(['ELDER', W, V, V, V, V], { showRole: false });
+	e.night();
+	e.hang('a');
+	assert.match(logOf(e), /Phe Dân mất các kỹ năng chủ động/);
+	assert.doesNotMatch(logOf(e), /Già Làng/);
+	assert.equal(e.game.viewFor('d').players[0].role, undefined);
+});
+test('Thợ Săn bị treo cổ vẫn kéo một người chết cùng', () => {
+	const t = new Table(['HUNTER', W, V, V, V, V]);
+	t.night();
+	t.hang('a', { a: ['hunter:shoot', 'c'] });
+	assert.equal(t.aliveIds, 'bdef');
+});
+for (const role of ['ELDER', 'TOUGH_WEREWOLF', 'LONE_HUNTER'] as const)
+	test(`Thợ Săn: ${role} không thoát nhờ mạng dự phòng`, () => {
+		const t = new Table(['HUNTER', W, role, V, V, V, V]);
+		t.night({ b: bite('a'), ...(role === 'TOUGH_WEREWOLF' && { c: bite('a') }) });
+		t.morning({ a: ['hunter:shoot', 'c'] });
+		assert.ok(!t.alive('c'));
+	});

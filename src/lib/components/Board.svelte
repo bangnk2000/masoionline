@@ -6,9 +6,15 @@
 	let { game, viewMode, selectable, selected, ontoggle }: { game: GameState; viewMode: 'ellipse' | 'card'; selectable: Set<string>; selected: string[]; ontoggle: (id: string) => void } = $props();
 
 	let width = $state(0);
-	/** Đông hơn thì các ghế quanh bàn đè lên nhau, nên chuyển sang lưới. */
-	const ROUND_MAX = 12;
-	const round = $derived(viewMode === 'ellipse' && width >= 720 && game.players.length <= ROUND_MAX);
+	/** Đông hơn thì ghế trên hình elip đè lên nhau, nên xếp theo viền chữ nhật. */
+	const ELLIPSE_MAX = 12;
+	/** Số ghế mỗi cạnh dọc của viền, không tính góc. */
+	const SIDE = 3;
+	const crowded = $derived(game.players.length > ELLIPSE_MAX);
+	/** Số ghế cạnh dưới (luôn lẻ để bản thân ngồi chính giữa) và cạnh trên. */
+	const bottom = $derived(Math.floor((game.players.length - 2 * SIDE) / 2) | 1);
+	const top = $derived(game.players.length - 2 * SIDE - bottom);
+	const round = $derived(viewMode === 'ellipse' && width >= (crowded ? Math.max(720, 118 * Math.max(bottom, top)) : 720));
 	const info = $derived(game.privateInfo);
 	const names = $derived(new Map(game.players.map((p) => [p.id, p.name])));
 	const wolfVotes = $derived(info.wolf?.ballots[info.wolf.slot - 1]?.votes ?? []);
@@ -19,6 +25,20 @@
 	const seats = $derived.by(() => {
 		const n = game.players.length;
 		const self = game.players.findIndex((p) => p.id === game.selfId);
+		if (crowded) {
+			// Đi theo chiều kim đồng hồ từ giữa cạnh dưới: sang trái, lên, sang phải, xuống.
+			const at = (x: number, row: number) => `left:calc(57px + (100% - 114px) * ${x});top:${10 + (80 * row) / (SIDE + 1)}%`;
+			const low = Array.from({ length: bottom }, (_, k) => at(1 - k / (bottom - 1), SIDE + 1));
+			const mid = (bottom - 1) / 2;
+			const ring = [
+				...low.slice(mid),
+				...Array.from({ length: SIDE }, (_, k) => at(0, SIDE - k)),
+				...Array.from({ length: top }, (_, k) => at(k / (top - 1), 0)),
+				...Array.from({ length: SIDE }, (_, k) => at(1, k + 1)),
+				...low.slice(0, mid)
+			];
+			return game.players.map((_, i) => ring[(i - self + n) % n]);
+		}
 		return game.players.map((_, i) => {
 			const angle = Math.PI / 2 + ((i - self) / n) * 2 * Math.PI;
 			return `left:${50 + 42 * Math.cos(angle)}%;top:${50 + 39 * Math.sin(angle)}%`;
@@ -26,7 +46,7 @@
 	});
 </script>
 
-<div class={['board', { round }]} bind:clientWidth={width}>
+<div class={['board', { round, crowded }]} bind:clientWidth={width}>
 	{#if round}<div class="table" aria-hidden="true">{game.phase.startsWith('DAY_') ? '☀️' : '🌙'}</div>{/if}
 	{#each game.players as p, i (p.id)}
 		{const votes = $derived(votesFor(p.id))}
@@ -72,6 +92,9 @@
 		height: 100%;
 		min-height: 560px;
 	}
+	.board.round.crowded {
+		min-height: 620px;
+	}
 	.table {
 		position: absolute;
 		inset: 24% 22%;
@@ -97,6 +120,9 @@
 		position: absolute;
 		width: 122px;
 		transform: translate(-50%, -50%);
+	}
+	.round.crowded .seat {
+		width: 114px;
 	}
 	.can {
 		cursor: pointer;

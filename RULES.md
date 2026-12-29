@@ -5,7 +5,7 @@ Server của trang gốc không xem được, nên đây là luật của riêng
 ## Một vòng
 
 1. **Đêm.** Các vai trò lần lượt thức. Ai không tới lượt chỉ thấy "Làng đang ngủ". Vai trò đã chết hoặc bị khóa vẫn có khoảng chờ giả để không lộ thông tin.
-2. **Bình minh.** Công bố người chết, rồi tới Thợ Săn bắn và trao huy hiệu nếu có.
+2. **Bình minh.** Công bố người chết, rồi tới Thợ Săn bắn và trao huy hiệu nếu có. Mặc định không lật bài người chết, vai trò chỉ hiện khi hết ván. Chủ phòng có thể bật "Lật bài khi chết".
 3. **Bầu Cảnh Sát Trưởng** ở vòng đầu, nếu phòng bật. Sau đó Bác Sĩ Pháp Y khám nghiệm nếu đêm qua có người chết.
 4. **Thảo luận.** Đủ số người thật muốn kết thúc sớm thì chuyển sang bỏ phiếu.
 5. **Bỏ phiếu treo cổ.** Phiếu công khai và không đổi được.
@@ -50,7 +50,7 @@ Mỗi đòn lần lượt bị chặn bởi:
 6. Vệ Sĩ chết thay.
 7. Mạng dự phòng của Già Làng, Ma Sói Hai Mạng và Thợ Săn Độc.
 
-Đạn của Thợ Săn chỉ bị chặn bởi mạng dự phòng. Người yêu chết theo thì không gì cứu được.
+Thợ Săn không có lượt ban đêm. Khi chết vì bất cứ lý do gì, kể cả bị treo cổ, Thợ Săn chọn một người còn sống để chết cùng. Không gì cứu được người bị Thợ Săn bắn, kể cả áo giáp và mạng dự phòng. Người yêu chết theo cũng vậy.
 
 ## Bỏ phiếu
 

@@ -28,7 +28,7 @@ export const PHASE_TEXT: Record<Phase, { title: string; hint: string }> = {
 	NIGHT_WHITE_WOLF: { title: 'Ma Sói Trắng', hint: 'Bạn có thể cắn một đồng đội Sói.' },
 	NIGHT_WITCH: { title: 'Nữ Phù Thủy', hint: 'Mỗi đêm dùng tối đa một bình.' },
 	DAY_REVEAL: { title: 'Bình minh', hint: 'Cả làng kiểm tra xem ai còn sống.' },
-	DAY_HUNTER_SHOT: { title: 'Phát súng cuối cùng', hint: 'Thợ Săn đang chọn mục tiêu.' },
+	DAY_HUNTER_SHOT: { title: 'Phát súng cuối cùng', hint: 'Người vừa chết được bắn một phát trước khi đi.' },
 	DAY_SHERIFF_TRANSFER: { title: 'Trao huy hiệu', hint: 'Cảnh Sát Trưởng đang chọn người kế nhiệm.' },
 	DAY_SHERIFF_ELECTION: { title: 'Bầu Cảnh Sát Trưởng', hint: 'Người được bầu có phiếu tính gấp đôi.' },
 	DAY_CORONER: { title: 'Khám nghiệm', hint: 'Bác Sĩ Pháp Y đang xem xét các nạn nhân.' },

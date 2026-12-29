@@ -13,8 +13,8 @@ export class GameError extends Error {
 	}
 }
 
-type AttackType = 'pack' | 'shadow' | 'white' | 'witch' | 'demon' | 'hunter';
-type Cause = AttackType | 'trap' | 'host' | 'lover' | 'bodyguard' | 'hang';
+type AttackType = 'pack' | 'shadow' | 'white' | 'witch' | 'demon';
+type Cause = AttackType | 'hunter' | 'trap' | 'host' | 'lover' | 'bodyguard' | 'hang';
 
 export interface GamePlayer {
 	id: string;
@@ -483,31 +483,29 @@ export class Game {
 		const t = this.get(targetId);
 		if (!t.alive) return false;
 		const n = this.night;
-		if (type !== 'hunter') {
-			if ((type === 'pack' || type === 'shadow') && t.team === 'WEREWOLF') return false;
-			if (type !== 'white' && n.visits.has(t.id)) return false;
-			const savers = [
-				...(type === 'pack' || type === 'shadow' || type === 'demon' ? (n.guarded.get(t.id) ?? []) : []),
-				...(type !== 'white' ? (n.ghosted.get(t.id) ?? []) : [])
-			];
-			if (savers.length) {
-				for (const id of savers) this.get(id).saves++;
-				this.secret(`${t.name} được bảo vệ khỏi một đòn chí mạng.`);
-				return false;
-			}
-			if (n.shielded.has(t.id) && type !== 'pack' && type !== 'shadow') return false;
-			if (t.armor) {
-				t.armor = false;
-				this.tell(t, 'Bộ giáp đã vỡ sau khi cứu bạn một mạng.');
-				return false;
-			}
-			const guard = this.alive.find((p) => p.wardId === t.id && this.canUseSkill(p));
-			if (guard) {
-				guard.saves++;
-				this.secret(`${guard.name} chết thay cho ${t.name}.`);
-				this.kill(guard, 'bodyguard', by);
-				return false;
-			}
+		if ((type === 'pack' || type === 'shadow') && t.team === 'WEREWOLF') return false;
+		if (type !== 'white' && n.visits.has(t.id)) return false;
+		const savers = [
+			...(type === 'pack' || type === 'shadow' || type === 'demon' ? (n.guarded.get(t.id) ?? []) : []),
+			...(type !== 'white' ? (n.ghosted.get(t.id) ?? []) : [])
+		];
+		if (savers.length) {
+			for (const id of savers) this.get(id).saves++;
+			this.secret(`${t.name} được bảo vệ khỏi một đòn chí mạng.`);
+			return false;
+		}
+		if (n.shielded.has(t.id) && type !== 'pack' && type !== 'shadow') return false;
+		if (t.armor) {
+			t.armor = false;
+			this.tell(t, 'Bộ giáp đã vỡ sau khi cứu bạn một mạng.');
+			return false;
+		}
+		const guard = this.alive.find((p) => p.wardId === t.id && this.canUseSkill(p));
+		if (guard) {
+			guard.saves++;
+			this.secret(`${guard.name} chết thay cho ${t.name}.`);
+			this.kill(guard, 'bodyguard', by);
+			return false;
 		}
 		const elderLife = t.role === 'ELDER' && type !== 'white';
 		const toughLife = t.role === 'TOUGH_WEREWOLF' && type !== 'pack' && type !== 'shadow';
@@ -550,7 +548,7 @@ export class Game {
 			}
 			if (t.role === 'ELDER') {
 				this.villageDisabled = true;
-				this.announce('Già Làng bị treo cổ. Phe Dân mất các kỹ năng chủ động.');
+				this.announce('Phe Dân mất các kỹ năng chủ động.');
 			}
 			if (t.role === 'AVENGER') this.outcome ??= { winner: 'NO_WINNER', reason: 'Kẻ Báo Thù bị treo cổ và kéo tất cả cùng thua.' };
 			for (const g of this.alive.filter((p) => p.wardId === t.id)) this.kill(g, 'bodyguard', []);
@@ -1004,8 +1002,9 @@ export class Game {
 				n.peeking.add(p.id);
 				break;
 			case 'hunter:shoot':
-				this.announce(`Thợ Săn ${p.name} bắn ${this.name(a)}.`);
-				this.announce(this.attack(a, 'hunter', [p.id]) ? `${this.name(a)} đã chết.` : `${this.name(a)} thoát chết.`);
+				// Chết cùng Thợ Săn thì không gì cứu được, kể cả mạng dự phòng.
+				this.announce(`${p.name} kéo ${this.name(a)} chết cùng.`);
+				this.kill(this.get(a), 'hunter', [p.id]);
 				break;
 			case 'sheriff:transfer':
 				this.sheriffId = a;

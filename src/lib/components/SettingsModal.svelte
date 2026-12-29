@@ -9,13 +9,15 @@
 	const PRESETS: { label: string; config: RoleConfig }[] = [
 		{ label: '5 người', config: { WEREWOLF: 1, FORTUNETELLER: 1, VILLAGER: 3 } },
 		{ label: '8 người', config: { WEREWOLF: 2, SEER: 1, GUARD: 1, VILLAGER: 4 } },
-		{ label: '12 người', config: { WEREWOLF: 2, ALPHA_WEREWOLF: 1, SEER: 1, GUARD: 1, WITCH: 1, HUNTER: 1, CUPID: 1, JESTER: 1, VILLAGER: 3 } }
+		{ label: '12 người', config: { WEREWOLF: 2, ALPHA_WEREWOLF: 1, SEER: 1, GUARD: 1, WITCH: 1, HUNTER: 1, CUPID: 1, JESTER: 1, VILLAGER: 3 } },
+		{ label: '16 người', config: { WEREWOLF: 3, ALPHA_WEREWOLF: 1, SEER: 1, GUARD: 1, WITCH: 1, HUNTER: 1, ELDER: 1, LITTLE_GIRL: 1, CUPID: 1, JESTER: 1, VILLAGER: 4 } },
+		{ label: '20 người', config: { WEREWOLF: 4, ALPHA_WEREWOLF: 1, SEER: 1, GUARD: 1, WITCH: 1, HUNTER: 1, ELDER: 1, LITTLE_GIRL: 1, DETECTIVE: 1, CUPID: 1, JESTER: 1, VILLAGER: 6 } }
 	];
 	// svelte-ignore state_referenced_locally
 	let settings = $state<RoomSettings>(
 		initial
 			? $state.snapshot(initial)
-			: { name: 'Làng Mới', requiresApproval: false, hasSheriff: false, showRoleAfterAction: true, viewMode: 'ellipse', dayDiscussionSeconds: 90, roleConfig: { ...PRESETS[0].config } }
+			: { name: 'Làng Mới', requiresApproval: false, hasSheriff: false, showRoleAfterAction: false, viewMode: 'ellipse', dayDiscussionSeconds: 90, roleConfig: { ...PRESETS[0].config } }
 	);
 	let team = $state<Team>('WEREWOLF');
 	let search = $state('');
@@ -58,7 +60,7 @@
 				</label>
 				<label class="stack tight">
 					Bàn chơi
-					<select bind:value={settings.viewMode}><option value="ellipse">Bàn tròn (tới 12 người)</option><option value="card">Lưới thẻ</option></select>
+					<select bind:value={settings.viewMode}><option value="ellipse">Quanh bàn</option><option value="card">Lưới thẻ</option></select>
 				</label>
 				<label class="check"><input type="checkbox" bind:checked={settings.requiresApproval} /> Duyệt người vào phòng</label>
 				<label class="check"><input type="checkbox" bind:checked={settings.hasSheriff} /> Bầu Cảnh Sát Trưởng</label>

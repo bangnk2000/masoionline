@@ -67,7 +67,7 @@ function parseSettings(input: unknown): RoomSettings {
 		name: (typeof input.name === 'string' && input.name.trim().slice(0, 24)) || 'Làng Mới',
 		requiresApproval: input.requiresApproval === true,
 		hasSheriff: input.hasSheriff === true,
-		showRoleAfterAction: input.showRoleAfterAction !== false,
+		showRoleAfterAction: input.showRoleAfterAction === true,
 		viewMode: input.viewMode === 'card' ? 'card' : 'ellipse',
 		dayDiscussionSeconds: Math.min(600, Math.max(15, Math.round(Number(input.dayDiscussionSeconds)) || 90)),
 		roleConfig
