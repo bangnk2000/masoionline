@@ -83,8 +83,10 @@
 		pointer-events: none;
 		animation: fade 0.3s ease-out;
 	}
+	/* Vẽ lại tranh nền để che kín bàn mà vẫn thấy cảnh. */
 	.waiting {
-		background: color-mix(in srgb, var(--bg) 93%, transparent);
+		--veil: color-mix(in srgb, var(--bg) var(--veil-strength), transparent);
+		background: linear-gradient(var(--veil), var(--veil)), var(--scene) center / cover no-repeat;
 		pointer-events: auto;
 	}
 	/* Bàn trên điện thoại dài hơn màn hình, nên thông báo bám theo khi cuộn. */

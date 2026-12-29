@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import '../app.css';
+	import day from '$lib/assets/day.png';
+	import night from '$lib/assets/night.png';
 	import { app, loadUser } from '$lib/client.svelte';
 
 	let { children } = $props();
@@ -8,9 +10,21 @@
 
 	const inRoom = $derived(page.route.id === '/room/[id]');
 	const time = $derived(inRoom && app.game?.phase.startsWith('DAY_') ? 'day' : 'night');
+	const scene = $derived.by(() => {
+		const game = inRoom ? app.game : null;
+		if (!game) return 'lobby';
+		if (game.phase !== 'GAME_OVER') return time;
+		const winner = game.gameOver?.winner;
+		return winner === 'VILLAGE' ? 'village-win' : winner === 'WEREWOLF' ? 'wolf-win' : 'lobby';
+	});
+	// Tải sẵn để lúc chuyển ngày đêm không bị trống nền.
+	$effect(() => {
+		if (inRoom) for (const src of [day, night]) new Image().src = src;
+	});
 	// Hộp thoại nằm ở lớp trên cùng của trang, nên màu phải đặt ở gốc.
 	$effect(() => {
 		document.documentElement.dataset.time = time;
+		document.documentElement.dataset.scene = scene;
 	});
 </script>
 

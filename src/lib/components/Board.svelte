@@ -102,7 +102,7 @@
 		place-items: center;
 		border-radius: 50%;
 		border: 1px solid var(--line);
-		background: var(--panel);
+		background: color-mix(in srgb, var(--panel) 45%, transparent);
 		font-size: 3rem;
 	}
 	.seat {
@@ -139,7 +139,7 @@
 		color: inherit;
 	}
 	.dead {
-		background: transparent;
+		background: color-mix(in srgb, var(--panel) 80%, transparent);
 		border-style: dashed;
 	}
 	.dead .face {

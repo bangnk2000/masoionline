@@ -13,6 +13,9 @@
 	--neutral: #c9a6ff;
 	--danger: #ff8f85;
 	--radius: 12px;
+	--scene: url('./lib/assets/background.png');
+	--veil-strength: 60%;
+	--scrim: radial-gradient(circle at 50% 30%, rgb(11 19 41 / 0.35), rgb(5 8 20 / 0.65));
 	font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
 	line-height: 1.5;
 }
@@ -32,6 +35,25 @@
 	--neutral: #6a3bb0;
 	--danger: #a92c20;
 }
+/* Tranh nền theo diễn biến ván, đặt ở +layout.svelte. */
+[data-scene='night'] {
+	--scene: url('./lib/assets/night.png');
+	--scrim: radial-gradient(circle at 50% 30%, rgb(15 8 30 / 0.2), rgb(4 2 10 / 0.5));
+}
+[data-scene='day'] {
+	--scene: url('./lib/assets/day.png');
+	/* Tranh ngày nhiều chi tiết sáng tối nên cần màn che dày hơn cho dễ đọc. */
+	--veil-strength: 78%;
+	--scrim: linear-gradient(rgb(241 230 207 / 0.15), rgb(241 230 207 / 0.15));
+}
+[data-scene='village-win'] {
+	--scene: url('./lib/assets/villager-win.png');
+	--scrim: radial-gradient(circle at 50% 30%, rgb(15 23 42 / 0.5), rgb(15 23 42 / 0.75));
+}
+[data-scene='wolf-win'] {
+	--scene: url('./lib/assets/wolf-win.png');
+	--scrim: radial-gradient(circle at 50% 30%, rgb(40 8 12 / 0.45), rgb(15 5 10 / 0.75));
+}
 *,
 *::before,
 *::after {
@@ -42,8 +64,17 @@ body {
 }
 .app {
 	min-height: 100dvh;
+	isolation: isolate;
 	background: var(--bg);
 	color: var(--ink);
+}
+/* Lớp cố định riêng, vì background-attachment: fixed không chạy ổn trên iOS. */
+.app::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	background: var(--scrim), var(--scene) center / cover no-repeat;
 }
 h1, h2, h3, p {
 	margin: 0;

@@ -56,7 +56,7 @@
 </script>
 
 <div class="game">
-	<header class="row spread">
+	<header class="panel row spread">
 		<div class="row">
 			<div>
 				<h1>{PHASE_TEXT[game.phase].title}</h1>
@@ -142,6 +142,9 @@
 		flex-direction: column;
 		gap: 0.75rem;
 	}
+	header {
+		padding: 0.5rem 0.75rem;
+	}
 	h1 {
 		font-size: 1.35rem;
 	}
@@ -181,7 +184,7 @@
 	@media (min-width: 1024px) {
 		.game {
 			height: 100dvh;
-			min-height: 720px;
+			min-height: 740px;
 		}
 		.layout {
 			flex: 1;
