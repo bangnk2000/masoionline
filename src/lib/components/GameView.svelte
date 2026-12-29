@@ -7,6 +7,7 @@
 	import Board from './Board.svelte';
 	import Chat from './Chat.svelte';
 	import Modal from './Modal.svelte';
+	import PhaseOverlay from './PhaseOverlay.svelte';
 	import RoleInfo from './RoleInfo.svelte';
 
 	let { game, room }: { game: GameState; room: RoomInfo } = $props();
@@ -70,7 +71,7 @@
 	</header>
 
 	<main class="layout">
-		<div class="table-area"><Board {game} viewMode={room.settings.viewMode} {selectable} selected={valid} ontoggle={toggle} /></div>
+		<div class="table-area"><Board {game} viewMode={room.settings.viewMode} {selectable} selected={valid} ontoggle={toggle} /><PhaseOverlay {game} /></div>
 		<div class="actions">
 			<ActionPanel
 				{game}
@@ -156,6 +157,10 @@
 	.layout {
 		display: grid;
 		gap: 0.75rem;
+	}
+	.table-area {
+		position: relative;
+		min-height: 320px;
 	}
 	.side {
 		height: 420px;
