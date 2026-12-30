@@ -1,3 +1,10 @@
+/* Khai báo kiểu màu để trình duyệt chuyển dần được giữa đêm và ngày. */
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #10172a; }
+@property --panel { syntax: '<color>'; inherits: true; initial-value: #1a2440; }
+@property --raised { syntax: '<color>'; inherits: true; initial-value: #25325a; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: #34436f; }
+@property --ink { syntax: '<color>'; inherits: true; initial-value: #eef1fa; }
+@property --dim { syntax: '<color>'; inherits: true; initial-value: #a9b4d3; }
 :root {
 	color-scheme: dark;
 	--bg: #10172a;
@@ -18,22 +25,23 @@
 	--scrim: radial-gradient(circle at 50% 30%, rgb(11 19 41 / 0.35), rgb(5 8 20 / 0.65));
 	font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
 	line-height: 1.5;
+	transition: --bg 0.9s, --panel 0.9s, --raised 0.9s, --line 0.9s, --ink 0.9s, --dim 0.9s;
 }
-/* Ban ngày: nền giấy sáng, để chuyển pha là nhận ra ngay. */
+/* Ban ngày: nền giấy ngả nâu, đủ khác ban đêm mà không chói. */
 [data-time='day'] {
 	color-scheme: light;
-	--bg: #f1e6cf;
-	--panel: #fffaf0;
-	--raised: #f3e5c5;
-	--line: #d3bd8f;
-	--ink: #2c2312;
-	--dim: #6b5a37;
-	--accent: #9a4a12;
+	--bg: #b3a27a;
+	--panel: #c3b48f;
+	--raised: #b5a379;
+	--line: #8c7848;
+	--ink: #211909;
+	--dim: #3e3216;
+	--accent: #5e2907;
 	--on-accent: #fff;
-	--wolf: #a92c20;
-	--village: #1f6b41;
-	--neutral: #6a3bb0;
-	--danger: #a92c20;
+	--wolf: #6e130d;
+	--village: #0c3d20;
+	--neutral: #401c82;
+	--danger: #6e130d;
 }
 /* Tranh nền theo diễn biến ván, đặt ở +layout.svelte. */
 [data-scene='night'] {
@@ -44,7 +52,7 @@
 	--scene: url('./lib/assets/day.png');
 	/* Tranh ngày nhiều chi tiết sáng tối nên cần màn che dày hơn cho dễ đọc. */
 	--veil-strength: 78%;
-	--scrim: linear-gradient(rgb(241 230 207 / 0.15), rgb(241 230 207 / 0.15));
+	--scrim: linear-gradient(rgb(50 36 16 / 0.42), rgb(50 36 16 / 0.42));
 }
 [data-scene='village-win'] {
 	--scene: url('./lib/assets/villager-win.png');
